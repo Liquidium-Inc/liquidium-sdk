@@ -70,8 +70,9 @@ const client = new LiquidiumClient({
 **Config requirements:**
 
 - `environment`: sets the canister preset. Only `mainnet` is bundled; use `canisterIds` to override Liquidium canisters for custom deployments
-- `apiBaseUrl`: defaults to `https://app.liquidium.fi/api/sdk`. Override it for another Liquidium SDK API deployment. It is used by history, activities, inflow reporting, `simpleLoans.create(...)`, `simpleLoans.get(...)`, and `simpleLoans.find(...)`. It also serves native SOL and ckSOL inflow-fee quotes, including those inside Simple Loan quotes. Default Ethereum deposit-address target resolution does not use it. Native ETH borrow and withdrawal validation can use it for a best-effort contract-bytecode check when no suitable EVM client is configured
+- `apiBaseUrl`: defaults to `https://app.liquidium.fi/api/sdk`. Override it for another Liquidium SDK API deployment. It is used by history, activities, inflow reporting, best-effort partner outflow attribution hints, `simpleLoans.create(...)`, `simpleLoans.get(...)`, and `simpleLoans.find(...)`. It also serves native SOL and ckSOL inflow-fee quotes, including those inside Simple Loan quotes. Default Ethereum deposit-address target resolution does not use it. Native ETH borrow and withdrawal validation can use it for a best-effort contract-bytecode check when no suitable EVM client is configured
 - `headers`: adds headers to Liquidium SDK HTTP API requests, for example app attribution or auth from a backend proxy
+- `partner`: optional allowlisted partner identifier sent as `x-liquidium-partner` on SDK HTTP API requests for channel attribution (an explicit `x-liquidium-partner` entry in `headers` takes precedence). When configured, the SDK also sends best-effort attribution hints for ICP supply transfers, ETH stablecoin deposit-address transfers, and borrow/withdraw outflows
 - `fetch`: supplies a custom fetch implementation when the runtime needs one
 - `evmRpcUrl` / `evmPublicClient`: required for lower-level USDC/USDT contract-interaction supply planning and allowance polling. Native ETH contract interaction does not perform ERC-20 reads. Use `evmRpcHeaders` when the RPC provider authenticates with HTTP headers
 - `agent`: accepts a preconfigured ICP `Agent` and takes precedence over `identity` and `icHost`
@@ -139,6 +140,7 @@ debt exists.
 client.simpleLoans.create(...);
 client.simpleLoans.get({ ref });
 client.simpleLoans.get({ loanId });
+client.simpleLoans.recoverCreated({ loanId }, request); // after SimpleLoanCreatedError
 client.simpleLoans.find(query);
 client.simpleLoans.getConfig();
 client.simpleLoans.getEvent(eventId);
@@ -215,8 +217,20 @@ Reload with `client.simpleLoans.get({ ref })` before displaying repayment
 instructions so the app uses the canonical repayment amount and target.
 
 If `create(...)` throws `SimpleLoanCreatedError`, the loan was already created.
-Use the error's `loanId` or `ref` with `get(...)`; do not call `create(...)`
-again, because that can create a duplicate loan.
+Recover with `recoverCreated({ loanId: error.loanId }, request)`, passing the
+same request; do not call `create(...)` again, because that can create a
+duplicate loan. Do not use `get(...)` for this: it skips the checks below.
+
+`create(...)` and `recoverCreated(...)` throw `VALIDATION_ERROR` when the loaded
+loan does not match the request (pools, assets, borrow amount, destinations,
+max LTV or deposit window), has already started, or has already seen a
+deposit. Do not fund that loan. Both
+build the initial deposit from the requested collateral amount. `create(...)`
+can throw this, a timeout, or a transport error after the API created a loan.
+The API creates the loan before it is searchable, so an empty `find(...)` on
+the borrow or refund address does not prove no loan exists. Never resubmit
+automatically; check `find(...)` again later and resubmit only after the user
+confirms.
 
 Status-returning methods use the shared `LiquidiumStatus` shape:
 `{ operation, state, confirmations, requiredConfirmations }`. `operation` is one
@@ -560,7 +574,11 @@ try {
   return await client.simpleLoans.create(request);
 } catch (error) {
   if (error instanceof SimpleLoanCreatedError) {
-    return await client.simpleLoans.get({ loanId: error.loanId });
+    // Same checks as create(); throws VALIDATION_ERROR on a mismatched loan.
+    return await client.simpleLoans.recoverCreated(
+      { loanId: error.loanId },
+      request
+    );
   }
 
   if (error instanceof LiquidiumError) {
@@ -581,8 +599,9 @@ are returned in `validationErrors`; do not rely on thrown errors for normal quot
 invalidity.
 
 `SimpleLoanCreatedError` means creation succeeded remotely but hydration failed.
-Recover through `simpleLoans.get(...)` with its `loanId` or `ref`; never retry
-`create(...)`, because that can create a duplicate loan.
+Recover through `simpleLoans.recoverCreated(...)` with its `loanId` or `ref` and
+the original request; never retry `create(...)`, because that can create a
+duplicate loan.
 
 Native ETH borrows and withdrawals do not support destinations with deployed
 contract bytecode, including smart contract wallets. The same restriction

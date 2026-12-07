@@ -1,0 +1,98 @@
+# Liquidium SDK (@liquidium/client)
+
+> Official TypeScript SDK for Liquidium.fi cross-chain lending. Build accountless native Bitcoin-backed Simple Loans (`client.simpleLoans`), read live pool rates and asset prices (`client.market`), calculate LTV and validation quotes (`client.quote`), and manage profile-based supply, borrow, repay, withdraw, and recovery flows (`client.accounts`, `client.lending`, `client.positions`).
+
+## Install
+
+```bash
+npm install @liquidium/client
+```
+
+Current stable release: `@liquidium/client@0.12.2` (MIT license, TypeScript with ESM and CommonJS builds; requires a runtime with global `fetch` and `BigInt`). See the installation guide for repository development requirements.
+
+## Default Flow: Accountless Simple Loans
+
+Use `client.simpleLoans` for accountless borrowing (no Liquidium profile or wallet adapter required). `new LiquidiumClient()` targets Liquidium mainnet by default; replace both `ETHEREUM_BORROW_ADDRESS` and `BITCOIN_REFUND_ADDRESS` with addresses you control before running:
+
+```ts
+import { Asset, Chain, LiquidiumClient } from "@liquidium/client";
+
+const client = new LiquidiumClient();
+
+const [pools, prices, btcPool, usdcPool] = await Promise.all([
+  client.market.listPools(),
+  client.market.getAssetPrices(),
+  client.market.findPool({ asset: Asset.BTC, chain: Chain.BTC }),
+  client.market.findPool({ asset: Asset.USDC, chain: Chain.ETH }),
+]);
+
+const ltv = client.quote.calculateLtv(
+  {
+    collateralPoolId: btcPool.id,
+    borrowPoolId: usdcPool.id,
+    collateralAmount: 10_000_000n,
+    borrowAmount: 2_000_000_000n,
+  },
+  pools,
+  prices,
+);
+
+if (ltv.validationErrors.length > 0) {
+  throw new Error(ltv.validationErrors.map((e) => e.message).join(" "));
+}
+
+const loan = await client.simpleLoans.create({
+  collateral: { poolId: btcPool.id, asset: Asset.BTC, amount: 10_000_000n },
+  borrow: {
+    poolId: usdcPool.id,
+    asset: Asset.USDC,
+    amount: 2_000_000_000n,
+    chain: Chain.ETH,
+    destination: "ETHEREUM_BORROW_ADDRESS",
+  },
+  refund: {
+    chain: Chain.BTC,
+    destination: "BITCOIN_REFUND_ADDRESS",
+  },
+  ltvMaxBps: ltv.maxAllowedLtvBps,
+  depositWindowSeconds: 3_600n,
+});
+
+const deposit = loan.initialDeposit.targets[Chain.BTC];
+// Persist loan.ref; reload via client.simpleLoans.get({ ref: loan.ref }) before showing repayment targets.
+```
+
+## Key Integration Rules
+
+- Supported public asset symbols: `Asset.BTC`, `Asset.ETH`, `Asset.SOL`, `Asset.USDC`, `Asset.USDT`, `Asset.ICP`. Chain-key routes (ckBTC, ckETH, ckSOL, ckUSDC, ckUSDT) use `chain: Chain.ICP` with the base asset symbol.
+- Amounts use `bigint` base units (BTC: 8 decimals, ETH: 18 decimals, SOL: 9 decimals, USDC/USDT: 6 decimals). Read pool decimals from `client.market.listPools()` before formatting user input.
+- Pool rate fields (`borrowingRate`, `lendingRate`, `utilizationRate`) are fixed-point `bigint` values scaled by `rateDecimals`.
+- Collateral deposit targets (`loan.initialDeposit.targets[chain]`) and repayment targets (`loan.repayment.targets[chain]`) are separate addresses. Always call `client.simpleLoans.get({ ref })` before displaying repayment instructions.
+- Native ETH borrows and withdrawals do not support destination addresses with deployed contract bytecode (including smart contract wallets).
+
+## Documentation
+
+- [Docs Home](https://liquidium-inc.github.io/liquidium-sdk/)
+- [Installation](https://liquidium-inc.github.io/liquidium-sdk/getting-started/installation/)
+- [Quick Start: Create and Restore a Simple Loan](https://liquidium-inc.github.io/liquidium-sdk/getting-started/quick-start/)
+- [Configuration](https://liquidium-inc.github.io/liquidium-sdk/getting-started/configuration/)
+- [Guide: Simple Loans](https://liquidium-inc.github.io/liquidium-sdk/guides/simple-loans/)
+- [Guide: Deposit Address Flow](https://liquidium-inc.github.io/liquidium-sdk/guides/deposit-address-flow/)
+- [Guide: Contract Interaction Flow](https://liquidium-inc.github.io/liquidium-sdk/guides/contract-interaction-flow/)
+- [Guide: Use SOL and ckSOL](https://liquidium-inc.github.io/liquidium-sdk/guides/solana/)
+- [Guide: Recover Profile Funds](https://liquidium-inc.github.io/liquidium-sdk/guides/recover-funds/)
+- [Guide: Liquidations](https://liquidium-inc.github.io/liquidium-sdk/guides/liquidations/)
+- [Guide: Error Handling](https://liquidium-inc.github.io/liquidium-sdk/guides/error-handling/)
+- [Concepts: Architecture](https://liquidium-inc.github.io/liquidium-sdk/concepts/architecture/)
+- [Concepts: Integration Paths](https://liquidium-inc.github.io/liquidium-sdk/concepts/integration-paths/)
+- [Concepts: LTV Validation](https://liquidium-inc.github.io/liquidium-sdk/concepts/ltv-validation/)
+- [Concepts: Simple Loan Lifecycle](https://liquidium-inc.github.io/liquidium-sdk/concepts/simple-loan-lifecycle/)
+- [API Reference](https://liquidium-inc.github.io/liquidium-sdk/api-reference/)
+- [Changelog](https://liquidium-inc.github.io/liquidium-sdk/changelog/)
+
+## Links & Agent Skill
+
+- Main docs SDK overview: https://liquidium.fi/docs/sdk
+- GitHub repository: https://github.com/Liquidium-Inc/liquidium-sdk
+- npm package: https://www.npmjs.com/package/@liquidium/client
+- Agent skill (Claude Code, Codex, Cursor): `npx skills add Liquidium-Inc/liquidium-sdk/skills/liquidium-sdk-integration`
