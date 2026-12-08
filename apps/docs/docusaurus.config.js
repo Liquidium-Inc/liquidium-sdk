@@ -37,7 +37,9 @@ const config = {
           sidebarPath: require.resolve("./sidebars.js"),
           exclude: ["README.md"],
           editUrl: ({ docPath }) =>
-            `https://github.com/Liquidium-Inc/liquidium-sdk/tree/main/docs/${docPath}`,
+            docPath.startsWith("api-reference/generated/")
+              ? undefined
+              : `https://github.com/Liquidium-Inc/liquidium-sdk/tree/main/docs/${docPath}`,
         },
         blog: false,
         theme: {

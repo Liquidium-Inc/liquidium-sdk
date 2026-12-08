@@ -5,6 +5,17 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "build/**"]
     },
+    "docs#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../docs/**",
+        "../../packages/client/src/**",
+        "../../packages/client/tsconfig.json",
+        "../../typedoc.json"
+      ],
+      "outputs": ["build/**"]
+    },
     "typecheck": {
       "dependsOn": ["^build"]
     },
