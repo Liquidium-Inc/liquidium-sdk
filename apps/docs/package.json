@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "docusaurus start --host 0.0.0.0 --port 3001",
-    "build": "docusaurus build",
+    "dev": "pnpm --dir ../.. docs:api && docusaurus start --host 0.0.0.0 --port 3001",
+    "build": "pnpm --dir ../.. docs:api && docusaurus build",
     "serve": "docusaurus serve --host 0.0.0.0 --port 3001",
     "clear": "docusaurus clear"
   },

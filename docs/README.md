@@ -12,7 +12,7 @@ These docs use a Diataxis-inspired structure:
 
 When you change public SDK behavior, exported types, method names, request fields, response fields, errors, examples, or runtime configuration, update the relevant hand-written documentation in this directory.
 
-`api-reference/generated/` is gitignored and regenerated automatically via `pnpm docs:api` in the Docs workflow (run `pnpm docs:api` locally before `pnpm --filter docs dev` or `build`).
+`api-reference/generated/` is gitignored and regenerated automatically by `pnpm --filter docs build` / `dev` (and root `pnpm build`) via `pnpm docs:api`.
 
 ## Writing checklist
 
