@@ -10,3 +10,4 @@ build
 
 graphify-out/
 .opencode
+docs/api-reference/generated/
