@@ -15,6 +15,5 @@ pnpm --filter docs build
 ```
 
 The `docs/` directory contains the documentation source. Update hand-written
-documentation with related code changes. Regenerate the TypeDoc API reference
-in a documentation pull request unless an implementation pull request
-explicitly includes it.
+documentation with related code changes. The TypeDoc API reference in `docs/api-reference/generated/` is gitignored and
+regenerated automatically by `dev` and `build`.
