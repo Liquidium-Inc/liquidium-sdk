@@ -30,7 +30,7 @@
     "@biomejs/biome": "^2.5.6",
     "@changesets/cli": "^2.31.1",
     "@types/node": "^26.1.2",
-    "bitcoinjs-lib": "^7.0.1",
+    "bitcoinjs-lib": "^7.0.2",
     "ecpair": "^3.0.1",
     "likec4": "1.59.2",
     "rimraf": "^6.1.3",
