@@ -1,4 +1,4 @@
-import { Actor } from "@icp-sdk/core/agent";
+import { Actor, type QueryStrategy } from "@icp-sdk/core/agent";
 import type {
   _SERVICE,
   DepositAccountErrors as GeneratedDepositAccountErrors,
@@ -11,7 +11,8 @@ export type DepositAccountsActor = _SERVICE;
 export type DepositAccountErrors = GeneratedDepositAccountErrors;
 
 export function createDepositAccountsActor(
-  canisterContext: CanisterContext
+  canisterContext: CanisterContext,
+  queryStrategy: QueryStrategy
 ): DepositAccountsActor {
   const canisterId = canisterContext.canisterIds.ethDeposit;
 
@@ -25,5 +26,6 @@ export function createDepositAccountsActor(
   return Actor.createActor<DepositAccountsActor>(idlFactory, {
     agent: canisterContext.agent,
     canisterId,
+    queryStrategy,
   });
 }
