@@ -121,6 +121,7 @@ export async function createSupplyFlow({
   action,
   chain,
 }: CreateSupplyFlowParams): Promise<SupplyFlow> {
+  // On Ethereum, wait for subnet consensus before showing the target address.
   return await client.lending.supply({
     profileId,
     poolId,

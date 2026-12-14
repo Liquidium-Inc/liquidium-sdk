@@ -3,10 +3,7 @@ import type {
   CanisterLiquidiumAccount,
   LiquidiumAccountReference,
 } from "../../core/accounts";
-import {
-  normalizeAndValidateEvmAddress,
-  validateSolAmount,
-} from "../../core/address-validation";
+import { validateSolAmount } from "../../core/address-validation";
 import { getBorrowAmountMinimumValidationError } from "../../core/borrow-minimums";
 import { createCkBtcLedgerActor } from "../../core/canisters/ckbtc/ledger";
 import { createCkBtcMinterActor } from "../../core/canisters/ckbtc/minter";
@@ -48,7 +45,6 @@ import {
   type EvmReadClient,
   OutflowType,
 } from "../../core/types";
-import { encodeInflowSubaccount } from "../../core/utils/inflow-subaccount";
 import {
   normalizeWalletSignature,
   validateSigningAccount,
@@ -75,6 +71,7 @@ import {
   getPoolById,
   isEthStablecoin,
   mapDepositAccountErrorToLiquidiumError,
+  resolveSupplyTargetForPool,
 } from "./_internal/supply-targets";
 import {
   mapCanisterOutflowDetails,
@@ -655,8 +652,7 @@ export class LendingModule {
   /**
    * Returns the read-only deposit address for an ETH-chain inflow target.
    *
-   * This is a query call that does not create or mutate state. Use it when you
-   * need the deposit address without hitting the authorization-gated update path.
+   * The read goes through subnet consensus. It does not create an address.
    *
    * @param request - Profile, pool, asset, and supply action.
    * @returns The EVM deposit address for the derived account.
@@ -686,29 +682,12 @@ export class LendingModule {
       );
     }
 
-    const subaccount = encodeInflowSubaccount({
-      action: request.action,
-      principal: Principal.fromText(request.profileId),
-    });
-
-    const result = await createDepositAccountsActor(
-      this.canisterContext
-    ).get_deposit_address(
-      {
-        owner: Principal.fromText(request.poolId),
-        subaccount: [subaccount],
-      },
-      getEthDepositTokenAddress(request.asset)
+    const target = await resolveSupplyTargetForPool(
+      this.canisterContext,
+      { ...request, chain: Chain.ETH, mechanism: "transfer" },
+      selectedPool
     );
-
-    if ("Err" in result) {
-      throw mapDepositAccountErrorToLiquidiumError(result.Err);
-    }
-
-    return normalizeAndValidateEvmAddress(
-      result.Ok,
-      "Deposit address canister returned an invalid EVM address"
-    );
+    return target.address;
   }
 
   /**
@@ -741,7 +720,8 @@ export class LendingModule {
         isEthStablecoin(request.asset, request.chain))
     ) {
       const result = await createDepositAccountsActor(
-        this.canisterContext
+        this.canisterContext,
+        "query"
       ).estimate_deposit_fee(getEthDepositTokenAddress(request.asset));
 
       if ("Err" in result) {

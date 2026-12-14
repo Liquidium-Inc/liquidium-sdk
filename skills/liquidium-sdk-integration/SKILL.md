@@ -1100,7 +1100,7 @@ Important details:
 - `owner` is the selected pool principal (`poolId`)
 - `subaccount` is encoded from the Liquidium `profileId` and inflow `action`
 - `tokenContractAddress` is the ETH token contract address for USDT or USDC
-- The SDK calls `get_deposit_address`
+- The SDK calls the read-only `get_deposit_address` method through subnet consensus. If the lookup fails, it does not use a single-replica query as a fallback.
 - The user's EVM wallet address is not used to derive the deposit address
 - `apiBaseUrl` is not involved in this deposit-address lookup
 

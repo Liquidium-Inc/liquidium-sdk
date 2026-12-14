@@ -40,6 +40,10 @@ describe("LendingModule inflow", () => {
 
     // then
     expect(address).toBe(expectedAddress);
+    expect(Actor.createActor).toHaveBeenLastCalledWith(
+      expect.any(Function),
+      expect.objectContaining({ queryStrategy: "update" })
+    );
     expect(getDepositAddress.mock.calls[0]?.[1]).toEqual([]);
   });
 
@@ -115,6 +119,10 @@ describe("LendingModule inflow", () => {
 
     // then
     expect(estimate.totalFee).toBe(feeEstimateWei);
+    expect(Actor.createActor).toHaveBeenLastCalledWith(
+      expect.any(Function),
+      expect.objectContaining({ queryStrategy: "query" })
+    );
     expect(estimateDepositFee).toHaveBeenCalledWith([]);
   });
 

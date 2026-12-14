@@ -1,5 +1,5 @@
 import { encodeIcrcAccount } from "@icp-sdk/canisters/ledger/icrc";
-import { Actor } from "@icp-sdk/core/agent";
+import { Actor, HttpAgent } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { decodeFunctionData } from "viem";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -31,6 +31,69 @@ afterEach(() => {
 });
 
 describe("LendingModule supply", () => {
+  test.each([
+    {
+      asset: "ETH",
+      poolId: ETH_POOL_ID,
+      action: "deposit",
+      amount: 5_000_000_000_000_000n,
+    },
+    {
+      asset: "USDC",
+      poolId: USDC_POOL_ID,
+      action: "repayment",
+      amount: 1_000_000n,
+    },
+    {
+      asset: "USDT",
+      poolId: USDT_POOL_ID,
+      action: "deposit",
+      amount: 1_000_000n,
+    },
+  ] as const)(
+    "stops $asset $action before wallet execution if the replicated address lookup fails",
+    async ({ poolId, action, amount }) => {
+      // given
+      const agent = HttpAgent.createSync();
+      const lookupError = new Error("Replicated lookup unavailable");
+      const update = vi.spyOn(agent, "update").mockRejectedValue(lookupError);
+      const query = vi
+        .spyOn(agent, "query")
+        .mockRejectedValue(new Error("Unexpected query"));
+      const poolActor = vi.spyOn(Actor, "createActor").mockReturnValueOnce({
+        list_pools: vi
+          .fn()
+          .mockResolvedValue([
+            createEthPoolRecord(),
+            createUsdcPoolRecord(),
+            createUsdtPoolRecord(),
+          ]),
+      } as never);
+      if (action === "repayment") {
+        poolActor.mockReturnValueOnce(createOutstandingDebtPositionActor());
+      }
+      const sendEthTransaction = vi.fn();
+      const client = new LiquidiumClient({ agent });
+
+      // when
+      const flow = client.lending.supply({
+        profileId: "aaaaa-aa",
+        poolId,
+        action,
+        chain: "ETH",
+        amount,
+        account: "0x1234567890123456789012345678901234567890",
+        walletAdapter: { sendEthTransaction },
+      });
+
+      // then
+      await expect(flow).rejects.toBe(lookupError);
+      expect(update.mock.calls[0]?.[1].methodName).toBe("get_deposit_address");
+      expect(query).not.toHaveBeenCalled();
+      expect(sendEthTransaction).not.toHaveBeenCalled();
+    }
+  );
+
   test("returns a native ETH deposit address target without a token contract", async () => {
     // given
     const profileId = "aaaaa-aa";

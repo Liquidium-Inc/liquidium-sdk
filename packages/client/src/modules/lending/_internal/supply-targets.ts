@@ -304,7 +304,8 @@ async function getChainAddressSupplyTarget(
       principal: Principal.fromText(profileId),
     });
     const result = await createDepositAccountsActor(
-      canisterContext
+      canisterContext,
+      "update"
     ).get_deposit_address(
       {
         owner: Principal.fromText(request.poolId),
