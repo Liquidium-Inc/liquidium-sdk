@@ -19,3 +19,7 @@ overrides:
   "proxy-addr@<2.0.8": 2.0.8
   "shell-quote@<1.11.0": 1.11.0
   "tinypool@<2.1.2": 2.1.2
+  "bitcoinjs-lib@>=6.0.0 <6.1.8": ">=6.1.8"
+  "cross-spawn@>=7.0.0 <7.1.1": ">=7.1.1"
+  "websocket-driver@<0.8.3": ">=0.8.3"
+  "http-proxy-middleware@>=0.8.0 <2.0.12": ">=2.0.12"
