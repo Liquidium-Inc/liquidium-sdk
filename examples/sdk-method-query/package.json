@@ -7,9 +7,9 @@
     "dev": "vite",
     "generate:method-references": "node scripts/generate-method-arg-references.mjs --write",
     "check:method-references": "node scripts/generate-method-arg-references.mjs --check",
-    "build": "pnpm run check:method-references && tsc --noEmit && vite build",
+    "build": "pnpm run check:method-references && bun check --no-script && vite build",
     "preview": "vite preview",
-    "typecheck": "pnpm run check:method-references && tsc --noEmit"
+    "typecheck": "pnpm run check:method-references && bun check --no-script"
   },
   "dependencies": {
     "@dynamic-labs/ethereum": "4.83.1",
