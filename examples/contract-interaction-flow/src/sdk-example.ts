@@ -13,6 +13,7 @@ import {
   SupplyAction,
   SupplyPlanType,
 } from "@liquidium/client";
+
 import { createClient } from "./client";
 
 type GetOrCreateWalletProfileParams = {

@@ -3,6 +3,7 @@ import { DynamicContextProvider } from "@dynamic-labs/sdk-react-core";
 import { SolanaWalletConnectors } from "@dynamic-labs/solana";
 import React from "react";
 import type { Root } from "react-dom/client";
+
 import RootPage from "./Root";
 
 type MountAppParams = {

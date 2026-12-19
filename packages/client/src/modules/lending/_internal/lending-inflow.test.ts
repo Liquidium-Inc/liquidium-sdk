@@ -1,5 +1,6 @@
 import { Actor } from "@icp-sdk/core/agent";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
 import { DEFAULT_API_BASE_URL } from "../../../core/config";
 import { LiquidiumClient, LiquidiumErrorCode } from "../../../index";
 import {

@@ -8,6 +8,7 @@ import type {
 } from "@liquidium/client";
 import { Chain, SupplyAction } from "@liquidium/client";
 import { useEffect, useState } from "react";
+
 import { formatConfig } from "./client";
 import {
   createDynamicWalletAdapter,

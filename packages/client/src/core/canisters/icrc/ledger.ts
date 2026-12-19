@@ -1,5 +1,6 @@
 import { Actor, type ActorMethod } from "@icp-sdk/core/agent";
 import type { IDL } from "@icp-sdk/core/candid";
+
 import { LiquidiumError, LiquidiumErrorCode } from "../../errors";
 import type { CanisterContext } from "../../transports/canister-context";
 

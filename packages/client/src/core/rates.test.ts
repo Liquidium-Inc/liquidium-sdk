@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { estimateBorrowApy, estimateSupplyApy, RATE_SCALE } from "./rates";
 
 describe("rate APY estimates", () => {

@@ -7,6 +7,7 @@ import type {
 } from "@liquidium/client";
 import { Chain, isAssetIdentifier } from "@liquidium/client";
 import { useEffect, useState } from "react";
+
 import { formatConfig } from "./client";
 import {
   formatAmount,

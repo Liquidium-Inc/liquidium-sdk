@@ -1,4 +1,5 @@
 import type { Principal } from "@icp-sdk/core/principal";
+
 import type {
   CanisterAccountIdentifierAccount,
   CanisterExternalAccount,

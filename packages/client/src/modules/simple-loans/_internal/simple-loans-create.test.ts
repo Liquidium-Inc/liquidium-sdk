@@ -2,6 +2,7 @@ import { Actor } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { mockDeep } from "vitest-mock-extended";
+
 import {
   decodeIcrcAccountAddress,
   encodeIcpAccountIdentifier,
@@ -26,14 +27,14 @@ import {
   createIcpPoolRecord,
   createSimpleLoan,
   createUsdtPoolRecord,
-  ETH_POOL_ID,
   encodeIcrcAccount,
+  ETH_POOL_ID,
   ICP_POOL_ID,
   ICRC_SUBACCOUNT,
   LOAN_ID,
   LOWERCASE_EVM_BORROW_ADDRESS,
-  PROFILE_ID,
   prices,
+  PROFILE_ID,
   USDT_POOL_ID,
   VALID_BTC_REFUND_ADDRESS,
 } from "./test-fixtures";

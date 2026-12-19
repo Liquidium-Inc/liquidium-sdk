@@ -1,0 +1,50 @@
+[lint]
+maxWarnings = 0
+reportUnusedDisableDirectives = "error"
+ignorePatterns = [
+  "packages/client/src/generated/",
+  "examples/sdk-method-query/src/generated-method-arg-references.ts",
+  "apps/docs/build/",
+  "apps/docs/.docusaurus/",
+  "docs/",
+  "**/dist/",
+  "**/coverage/",
+]
+
+[lint.rules]
+"@typescript-eslint/no-explicit-any" = "error"
+"@typescript-eslint/consistent-type-imports" = [
+  "error",
+  { fixStyle = "inline-type-imports", disallowTypeAnnotations = false },
+]
+"@typescript-eslint/no-import-type-side-effects" = "error"
+"@typescript-eslint/no-unused-vars" = [
+  "error",
+  { argsIgnorePattern = "^_", varsIgnorePattern = "^_" },
+]
+"eqeqeq" = ["error", "always", { null = "ignore" }]
+"no-empty" = ["error", { allowEmptyCatch = false }]
+"no-var" = "error"
+"prefer-const" = "error"
+
+[fmt]
+printWidth = 80
+tabWidth = 2
+singleQuote = false
+semi = true
+trailingComma = "es5"
+sortImports = true
+ignorePatterns = [
+  "packages/client/src/generated/",
+  "examples/sdk-method-query/src/generated-method-arg-references.ts",
+  "apps/docs/build/",
+  "apps/docs/.docusaurus/",
+  "docs/",
+  "**/dist/",
+  "**/coverage/",
+  "pnpm-lock.yaml",
+  "**/*.md",
+  "**/*.mdx",
+  "**/*.css",
+  "**/*.html",
+]

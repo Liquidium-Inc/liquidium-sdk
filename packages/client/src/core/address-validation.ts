@@ -4,6 +4,7 @@ import {
   validate as validateBitcoinAddress,
 } from "bitcoin-address-validation";
 import { getAddress, isAddress } from "viem";
+
 import { LiquidiumError, LiquidiumErrorCode } from "./errors";
 import { Asset, Chain } from "./types";
 

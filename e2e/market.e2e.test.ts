@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { LiquidiumClient, type Pool } from "../packages/client/src";
 import { describeLive } from "./_internal/live";
 

@@ -6,14 +6,15 @@ import { Actor, type ActorSubclass, HttpAgent } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { mockDeep } from "vitest-mock-extended";
+
 import type {
   FlexibleLendingActor,
   PoolLedgerRoute,
 } from "../../../core/canisters/lending/flexible-actor";
 import type {
+  _SERVICE as LendingService,
   LiquidationResult as CanisterLiquidationResult,
   ScanResult as CanisterLiquidationScanResult,
-  _SERVICE as LendingService,
 } from "../../../generated/canisters/lending/lending.did";
 import {
   type ExecuteLiquidationRequest,

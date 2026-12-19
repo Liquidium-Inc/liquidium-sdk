@@ -3,6 +3,7 @@ import { Actor, HttpAgent } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { decodeFunctionData } from "viem";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
 import { CK_CANISTER_IDS } from "../../../core/config";
 import { CK_DEPOSIT_ABI, ERC20_ABI, MAX_UINT256 } from "../../../core/evm";
 import { encodeInflowSubaccount } from "../../../core/utils/inflow-subaccount";
@@ -15,9 +16,9 @@ import {
   createOutstandingDebtPositionActor,
   createUsdcPoolRecord,
   createUsdtPoolRecord,
-  ETH_POOL_ID,
   encodeBytes32Hex,
   encodePrincipalToBytes32,
+  ETH_POOL_ID,
   ICP_POOL_ID,
   LONG_RETRY_TEST_TIMEOUT_MS,
   mockUsdtPoolList,

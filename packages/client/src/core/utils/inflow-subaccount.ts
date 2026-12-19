@@ -1,4 +1,5 @@
 import type { Principal } from "@icp-sdk/core/principal";
+
 import { LiquidiumError, LiquidiumErrorCode } from "../errors";
 import { SupplyAction } from "../types";
 

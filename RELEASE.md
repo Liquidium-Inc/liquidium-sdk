@@ -82,7 +82,7 @@ pnpm release:version
    `packages/client/package.json`:
 
 ```sh
-pnpm exec biome format --write .changeset/pre.json
+bun fmt --no-script .changeset/pre.json
 git add .changeset/pre.json docs/changelog.mdx
 git commit --amend -m "chore(client): prepare <version> release"
 ```

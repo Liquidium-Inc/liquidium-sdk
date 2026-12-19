@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { RATE_DECIMALS } from "../../../core/rates";
 import type { AssetPrices, Pool } from "../../market/types";
 import { QuoteModule } from "../quote";

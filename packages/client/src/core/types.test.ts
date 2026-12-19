@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
+
 import {
   Asset,
   type AssetIdentifier,
@@ -82,8 +83,7 @@ describe("AssetIdentifier", () => {
   test("should preserve named variants when extracting identifiers by asset", () => {
     // given
     type ExpectedUsdcIdentifiers =
-      | UsdcOnEthAssetIdentifier
-      | UsdcOnIcpAssetIdentifier;
+      UsdcOnEthAssetIdentifier | UsdcOnIcpAssetIdentifier;
 
     // when
     type ActualUsdcIdentifiers = Extract<AssetIdentifier, { asset: "USDC" }>;

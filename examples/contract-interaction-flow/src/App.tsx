@@ -2,6 +2,7 @@ import { DynamicWidget, useDynamicContext } from "@dynamic-labs/sdk-react-core";
 import type { ActivityFilter, Pool } from "@liquidium/client";
 import { Asset, Chain } from "@liquidium/client";
 import { useEffect, useState } from "react";
+
 import { formatConfig } from "./client";
 import {
   createDynamicWalletAdapter,

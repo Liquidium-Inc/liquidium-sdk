@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { normalizeExternalAddress } from "../../../core/address-validation";
 import { LiquidiumErrorCode } from "../../../core/errors";
 

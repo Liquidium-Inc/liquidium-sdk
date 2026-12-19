@@ -21,6 +21,7 @@ import type {
 } from "@liquidium/client";
 import { isAssetIdentifier } from "@liquidium/client";
 import { useMemo, useState } from "react";
+
 import { createConnectedWalletAdapter } from "./dynamic-wallet";
 import type { SharedExampleState } from "./example-state";
 import { METHOD_ARG_REFERENCES } from "./generated-method-arg-references";

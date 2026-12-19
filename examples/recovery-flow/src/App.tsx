@@ -7,6 +7,7 @@ import {
 } from "@liquidium/client";
 import { type SyntheticEvent, useRef, useState } from "react";
 import { formatUnits } from "viem";
+
 import {
   formatError,
   formatJson,

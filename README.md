@@ -80,7 +80,7 @@ See the [quick start](https://liquidium-inc.github.io/liquidium-sdk/getting-star
 
 ## Development
 
-Requires Node.js 22.22.3+ in the 22.x line, 24.x, or 26+, pnpm 11+, and Bun 1.5+ (used for `bun check` type-checking).
+Requires Node.js 22.22.3+ in the 22.x line, 24.x, or 26+, pnpm 11+, and Bun 1.5+ (used for `bun check`, `bun lint`, and `bun fmt`).
 
 ```bash
 pnpm install

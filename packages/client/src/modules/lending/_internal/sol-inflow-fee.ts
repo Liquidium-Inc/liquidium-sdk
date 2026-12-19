@@ -1,4 +1,5 @@
 import { Principal } from "@icp-sdk/core/principal";
+
 import { validateSolAmount } from "../../../core/address-validation";
 import { LiquidiumError, LiquidiumErrorCode } from "../../../core/errors";
 import { SdkApiPath } from "../../../core/sdk-api-paths";

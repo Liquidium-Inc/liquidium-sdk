@@ -4,6 +4,7 @@
 //   pnpm exec vitest run --project client-e2e e2e/positions.e2e.test.ts
 
 import { expect, test } from "vitest";
+
 import { LiquidiumClient } from "../packages/client/src";
 import { describeLive } from "./_internal/live";
 

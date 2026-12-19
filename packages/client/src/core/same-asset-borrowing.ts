@@ -38,8 +38,7 @@ export function getSameAssetBorrowingValidationError({
   poolId,
   policy,
 }: ValidateSameAssetBorrowingParams):
-  | SameAssetBorrowingValidationError
-  | undefined {
+  SameAssetBorrowingValidationError | undefined {
   if (borrowAsset !== collateralAsset) {
     return undefined;
   }

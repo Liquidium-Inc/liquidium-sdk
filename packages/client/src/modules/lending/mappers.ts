@@ -1,4 +1,5 @@
 import { Principal } from "@icp-sdk/core/principal";
+
 import {
   type CanisterLiquidiumAccount,
   decodeIcrcAccountAddress,
@@ -28,9 +29,7 @@ export interface LendingSolChainVariant {
 }
 
 export type LendingChainVariant =
-  | LendingSolChainVariant
-  | LendingBtcChainVariant
-  | LendingEthChainVariant;
+  LendingSolChainVariant | LendingBtcChainVariant | LendingEthChainVariant;
 
 export interface ParsedOutflowDestination {
   address: string;
@@ -234,7 +233,9 @@ function parseOutflowDestinationAutomatically(
   for (const parser of parsers) {
     try {
       return parser(address);
-    } catch {}
+    } catch {
+      // Try the next address parser.
+    }
   }
 
   return parseExternalDestination(address);

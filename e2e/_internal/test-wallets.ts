@@ -1,9 +1,11 @@
 import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
+
 import * as bitcoin from "bitcoinjs-lib";
 import ECPairFactory from "ecpair";
 import * as ecc from "tiny-secp256k1";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
+
 import type { WalletAdapter } from "../../packages/client/src";
 
 const BTC_MESSAGE_PREFIX = Buffer.from(

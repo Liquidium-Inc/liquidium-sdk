@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { intFromPublicId, publicIdFromInt } from "../ref-code";
 
 describe("simple loan reference codes", () => {

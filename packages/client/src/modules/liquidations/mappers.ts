@@ -1,13 +1,13 @@
 import { LiquidiumError, LiquidiumErrorCode } from "../../core/errors";
 import { getVariantKey } from "../../core/utils/variant";
 import type {
-  AssetType as CanisterLiquidationAsset,
-  LiquidatableUser as CanisterLiquidationCandidate,
   Assets as CanisterLiquidationCandidateAsset,
+  AssetType as CanisterLiquidationAsset,
   LiquidatablePosition as CanisterLiquidationCandidatePosition,
+  LiquidatableUser as CanisterLiquidationCandidate,
   LiquidationResult as CanisterLiquidationResult,
-  ScanResult as CanisterLiquidationScanResult,
   LiquidationStatus as CanisterLiquidationStatus,
+  ScanResult as CanisterLiquidationScanResult,
   TxStatus as CanisterLiquidationTransfer,
 } from "../../generated/canisters/lending/lending.did";
 import type {
