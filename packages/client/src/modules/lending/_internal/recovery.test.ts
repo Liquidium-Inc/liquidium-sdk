@@ -115,9 +115,11 @@ test.each([
 
     expect(balance).toBe(RECOVERY_BALANCE);
     expect(account?.owner.toText()).toBe(poolId);
-    expect(Buffer.from(account?.subaccount ?? []).toString("hex")).toBe(
-      EXPECTED_SUBACCOUNT_HEX
-    );
+    expect(
+      Array.from(account?.subaccount ?? [], (byte) =>
+        byte.toString(16).padStart(2, "0")
+      ).join("")
+    ).toBe(EXPECTED_SUBACCOUNT_HEX);
     expect(account?.certified).toBe(false);
     expect(createdLedgerIds()).toEqual([ledgerId]);
     expect(lending.get_nonce).not.toHaveBeenCalled();
