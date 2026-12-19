@@ -1,6 +1,6 @@
 # Release Flow
 
-Use this flow for `@liquidium/client` releases. npm publishing is manual.
+Use this flow for `@liquidium/client` releases. npm publishing is manual (requires Node.js, pnpm 11+, and Bun 1.5+).
 
 ## Prepare
 

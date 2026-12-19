@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "ui": "pnpm run build && node --env-file=.env dist/server.js",
-    "test": "pnpm run build && node --test dist/_internal/*.test.js",
+    "ui": "pnpm --filter @liquidium/example-liquidation-flow... build && node --env-file=.env dist/server.js",
+    "test": "pnpm --filter @liquidium/example-liquidation-flow... build && node --test dist/_internal/*.test.js",
     "build": "tsc",
     "start": "node --env-file=.env dist/index.js",
     "typecheck": "bun check --no-script"
