@@ -105,23 +105,20 @@ export interface BaseListActivitiesRequest {
 }
 
 /** Activity list request scoped to a Liquidium profile. */
-export interface ListActivitiesByProfileRequest
-  extends BaseListActivitiesRequest {
+export interface ListActivitiesByProfileRequest extends BaseListActivitiesRequest {
   /** Profile principal text to list activities for. */
   profileId: string;
 }
 
 /** Activity list request scoped to a simple loan short reference. */
-export interface ListActivitiesByShortRefRequest
-  extends BaseListActivitiesRequest {
+export interface ListActivitiesByShortRefRequest extends BaseListActivitiesRequest {
   /** Simple loan short reference to list activities for. */
   shortRef: string;
 }
 
 /** Request for listing activities by profile id or simple loan short reference. */
 export type ListActivitiesRequest =
-  | ListActivitiesByProfileRequest
-  | ListActivitiesByShortRefRequest;
+  ListActivitiesByProfileRequest | ListActivitiesByShortRefRequest;
 
 /** Shared request fields for an activity status lookup. */
 export interface BaseGetActivityStatusRequest {
@@ -130,23 +127,20 @@ export interface BaseGetActivityStatusRequest {
 }
 
 /** Activity status lookup scoped to a Liquidium profile. */
-export interface GetActivityStatusByProfileRequest
-  extends BaseGetActivityStatusRequest {
+export interface GetActivityStatusByProfileRequest extends BaseGetActivityStatusRequest {
   /** Profile principal text that owns the activity. */
   profileId: string;
 }
 
 /** Activity status lookup scoped to a simple loan short reference. */
-export interface GetActivityStatusByShortRefRequest
-  extends BaseGetActivityStatusRequest {
+export interface GetActivityStatusByShortRefRequest extends BaseGetActivityStatusRequest {
   /** Simple loan short reference that owns the activity. */
   shortRef: string;
 }
 
 /** Request for fetching one activity by id and owner identifier. */
 export type GetActivityStatusRequest =
-  | GetActivityStatusByProfileRequest
-  | GetActivityStatusByShortRefRequest;
+  GetActivityStatusByProfileRequest | GetActivityStatusByShortRefRequest;
 
 /** Successful activity status lookup result. */
 export interface ActivityStatusFoundResponse {
@@ -166,5 +160,4 @@ export interface ActivityStatusNotFoundResponse {
 
 /** Result of an activity status lookup. */
 export type GetActivityStatusResponse =
-  | ActivityStatusFoundResponse
-  | ActivityStatusNotFoundResponse;
+  ActivityStatusFoundResponse | ActivityStatusNotFoundResponse;

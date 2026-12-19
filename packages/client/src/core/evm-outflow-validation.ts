@@ -1,5 +1,6 @@
 import { getAddress } from "viem";
 import { mainnet } from "viem/chains";
+
 import { LiquidiumError, LiquidiumErrorCode } from "./errors";
 import { buildEthereumAddressBytecodePath } from "./sdk-api-paths";
 import type { ApiClient } from "./transports/api-client";

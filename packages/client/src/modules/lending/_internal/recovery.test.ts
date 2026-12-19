@@ -3,6 +3,7 @@ import { Actor, type Agent } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { afterEach, expect, test, vi } from "vitest";
 import { mockDeep } from "vitest-mock-extended";
+
 import type { CkSolMinterActor } from "../../../core/canisters/cksol/minter";
 import type { LendingActor } from "../../../core/canisters/lending/actor";
 import type { FlexibleLendingActor } from "../../../core/canisters/lending/flexible-actor";

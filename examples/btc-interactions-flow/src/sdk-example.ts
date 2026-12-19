@@ -7,6 +7,7 @@ import type {
   WalletAdapter,
 } from "@liquidium/client";
 import { Chain } from "@liquidium/client";
+
 import { client } from "./client";
 
 type GetOrCreateWalletProfileParams = {

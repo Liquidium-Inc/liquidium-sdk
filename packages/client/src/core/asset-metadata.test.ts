@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { ASSET_METADATA, getAssetMetadata } from "./asset-metadata";
 import { Asset } from "./types";
 

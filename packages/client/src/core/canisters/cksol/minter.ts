@@ -1,6 +1,7 @@
 import { Actor } from "@icp-sdk/core/agent";
 import type { IDL } from "@icp-sdk/core/candid";
 import type { Principal } from "@icp-sdk/core/principal";
+
 import { CK_CANISTER_IDS } from "../../config";
 import type { CanisterContext } from "../../transports/canister-context";
 

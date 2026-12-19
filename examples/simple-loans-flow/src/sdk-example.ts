@@ -7,6 +7,7 @@ import type {
   SimpleLoanFindResult,
   SimpleLoanGetRequest,
 } from "@liquidium/client";
+
 import { client } from "./client";
 
 type MarketData = {

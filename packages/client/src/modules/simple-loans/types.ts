@@ -169,8 +169,7 @@ export interface SimpleLoanGetByRefRequest {
 
 /** Lookup request for loading canonical simple loan state. */
 export type SimpleLoanGetRequest =
-  | SimpleLoanGetByIdRequest
-  | SimpleLoanGetByRefRequest;
+  SimpleLoanGetByIdRequest | SimpleLoanGetByRefRequest;
 
 /** Collateral leg returned by Simple Loans search. */
 export interface SimpleLoanFindCollateral {
@@ -241,8 +240,7 @@ export interface SimpleLoanIcpCallerAuthorization {
 
 /** Authentication metadata for warmed Simple Loans profiles. */
 export type SimpleLoanAuthorization =
-  | SimpleLoanEthSignatureAuthorization
-  | SimpleLoanIcpCallerAuthorization;
+  SimpleLoanEthSignatureAuthorization | SimpleLoanIcpCallerAuthorization;
 
 /** Warmed profile available for a future simple loan. */
 export interface SimpleLoanWarmedProfile {

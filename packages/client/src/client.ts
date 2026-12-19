@@ -1,5 +1,6 @@
 import { createPublicClient, http } from "viem";
 import { mainnet } from "viem/chains";
+
 import {
   DEFAULT_API_BASE_URL,
   DEFAULT_ENVIRONMENT,

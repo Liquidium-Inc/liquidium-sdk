@@ -1,4 +1,5 @@
 import { Principal } from "@icp-sdk/core/principal";
+
 import {
   decodeIcrcAccountAddress,
   mapCanisterAccountToLiquidiumAccount,
@@ -32,9 +33,9 @@ import { createLiquidiumStatus, type LiquidiumStatus } from "../../core/status";
 import type { ApiClient } from "../../core/transports/api-client";
 import type { CanisterContext } from "../../core/transports/canister-context";
 import {
+  Asset as CoreAsset,
   type AssetIdentifier,
   type Chain,
-  Asset as CoreAsset,
   Chain as CoreChain,
   isAssetIdentifier,
   SupplyAction,
@@ -194,11 +195,9 @@ interface LegacySimpleLoanFindResponseWire {
 }
 
 type SimpleLoanFindResponseWire =
-  | V1SimpleLoanFindResponseWire
-  | LegacySimpleLoanFindResponseWire;
+  V1SimpleLoanFindResponseWire | LegacySimpleLoanFindResponseWire;
 
-interface V1SimpleLoanCollateralHintResponseWire
-  extends SimpleLoanCollateralHintWire {
+interface V1SimpleLoanCollateralHintResponseWire extends SimpleLoanCollateralHintWire {
   success: true;
 }
 
@@ -1598,7 +1597,9 @@ function resolveSimpleLoanStringDestination(params: {
   ]) {
     try {
       return parser(address);
-    } catch {}
+    } catch {
+      // Try the next address parser.
+    }
   }
 
   throwInvalidIcpSimpleLoanDestination();

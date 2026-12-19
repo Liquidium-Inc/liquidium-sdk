@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { CK_CANISTER_IDS, resolveCanisterIds } from "./config";
 import { LiquidiumErrorCode } from "./errors";
 

@@ -1,6 +1,7 @@
 import type { LiquidiumClient, Pool, RecoveryResult } from "@liquidium/client";
 import { expect, test, vi } from "vitest";
 import { mockDeep } from "vitest-mock-extended";
+
 import { loadRecoveryBalances, submitAndRefresh } from "../sdk-example";
 
 const PROFILE_ID = "rrkah-fqaaa-aaaaa-aaaaq-cai";

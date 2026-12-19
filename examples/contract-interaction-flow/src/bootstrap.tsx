@@ -2,6 +2,7 @@ import { EthereumWalletConnectors } from "@dynamic-labs/ethereum";
 import { DynamicContextProvider } from "@dynamic-labs/sdk-react-core";
 import React from "react";
 import type { Root } from "react-dom/client";
+
 import { App } from "./App";
 
 type MountAppParams = {

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+
 import { LiquidiumError, LiquidiumErrorCode } from "../../errors";
 import { createApiClient } from "../api-client";
 

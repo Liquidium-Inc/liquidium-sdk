@@ -1,10 +1,6 @@
 /** Lifecycle operation represented by a Liquidium status. */
 export type LiquidiumOperation =
-  | "deposit"
-  | "borrow"
-  | "repayment"
-  | "withdrawal"
-  | "liquidation";
+  "deposit" | "borrow" | "repayment" | "withdrawal" | "liquidation";
 
 /** Lifecycle state represented by a Liquidium status. */
 export type LiquidiumState =

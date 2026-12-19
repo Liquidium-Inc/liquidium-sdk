@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { LiquidiumError, LiquidiumErrorCode } from "../errors";
 import { getVariantKey } from "./variant";
 

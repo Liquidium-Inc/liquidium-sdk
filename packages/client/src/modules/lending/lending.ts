@@ -1,4 +1,5 @@
 import { Principal } from "@icp-sdk/core/principal";
+
 import type {
   CanisterLiquidiumAccount,
   LiquidiumAccountReference,
@@ -60,9 +61,9 @@ import { executeWith } from "../../execute";
 import { roundInflowFeeEstimate } from "./_internal/inflow-fee-rounding";
 import {
   prepareRecovery,
-  type RecoveryContext,
   readRecoveryBalance,
   recoverWithIcp,
+  type RecoveryContext,
 } from "./_internal/recovery";
 import { estimateSolInflowFee } from "./_internal/sol-inflow-fee";
 import { SupplyFlowExecutor } from "./_internal/supply-flow";
@@ -981,8 +982,7 @@ function mapExpectedOutflowDetails(
 function mapExpectedOutflowDetails(
   details: OutflowDetails,
   expectedOutflowType:
-    | typeof OutflowType.borrow
-    | typeof OutflowType.withdrawal,
+    typeof OutflowType.borrow | typeof OutflowType.withdrawal,
   operation: string
 ): BorrowOutflowDetails | WithdrawOutflowDetails {
   if (details.outflowType !== expectedOutflowType) {

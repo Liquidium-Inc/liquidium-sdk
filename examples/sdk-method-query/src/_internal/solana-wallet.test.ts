@@ -1,6 +1,7 @@
 import type { SignMessageRequest } from "@liquidium/client";
 import { SystemInstruction } from "@solana/web3.js";
 import { expect, test, vi } from "vitest";
+
 import {
   type ConnectedSolanaWallet,
   createSolanaWalletAdapter,

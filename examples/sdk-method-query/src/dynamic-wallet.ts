@@ -2,6 +2,7 @@ import { isEthereumWallet } from "@dynamic-labs/ethereum";
 import type { useDynamicContext } from "@dynamic-labs/sdk-react-core";
 import { isSolanaWallet } from "@dynamic-labs/solana";
 import type { WalletAdapter } from "@liquidium/client";
+
 import { createDynamicWalletAdapter } from "../../contract-interaction-flow/src/dynamic-wallet";
 import { createSolanaWalletAdapter } from "./solana-wallet";
 

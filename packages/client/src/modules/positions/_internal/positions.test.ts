@@ -1,6 +1,7 @@
 import { Actor } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
 import {
   HEALTH_FACTOR_DECIMALS,
   HEALTH_FACTOR_SCALE,

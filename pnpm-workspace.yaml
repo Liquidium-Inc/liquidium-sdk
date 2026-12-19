@@ -4,7 +4,7 @@ packages:
   - "examples/*"
 
 allowBuilds:
-  '@reown/appkit': false
+  "@reown/appkit": false
   bigint-buffer: false
   bufferutil: false
   core-js: false
@@ -14,8 +14,8 @@ allowBuilds:
   utf-8-validate: false
 
 overrides:
-  '@noble/hashes': ^1.8.0
-  '@dynamic-labs-wallet/primitives': 0.0.337
+  "@noble/hashes": ^1.8.0
+  "@dynamic-labs-wallet/primitives": 0.0.337
   "proxy-addr@<2.0.8": 2.0.8
   "shell-quote@<1.11.0": 1.11.0
   "tinypool@<2.1.2": 2.1.2

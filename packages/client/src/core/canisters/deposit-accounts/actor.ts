@@ -1,4 +1,5 @@
 import { Actor, type QueryStrategy } from "@icp-sdk/core/agent";
+
 import type {
   _SERVICE,
   DepositAccountErrors as GeneratedDepositAccountErrors,

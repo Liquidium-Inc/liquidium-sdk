@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
+
 import { resolveLiquidiumClientConfig } from "../liquidium-runtime-config";
 
 afterEach(() => {

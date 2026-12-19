@@ -1,4 +1,5 @@
 import { Principal } from "@icp-sdk/core/principal";
+
 import { decodeIcrcAccountAddress } from "../../../core/accounts";
 import {
   type EvmAddress,

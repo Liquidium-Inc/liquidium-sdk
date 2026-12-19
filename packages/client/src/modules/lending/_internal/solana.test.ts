@@ -3,6 +3,7 @@ import { Principal } from "@icp-sdk/core/principal";
 import { base58 } from "@scure/base";
 import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
 import { mockDeep } from "vitest-mock-extended";
+
 import { decodeIcrcAccountAddress } from "../../../core/accounts";
 import {
   MAX_SOL_AMOUNT_LAMPORTS,

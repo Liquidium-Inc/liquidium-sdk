@@ -1,5 +1,6 @@
 import { idlLabelToId } from "@icp-sdk/core/candid";
 import { describe, expect, test } from "vitest";
+
 import {
   extractVariantTag,
   KNOWN_ASSET_TAGS,

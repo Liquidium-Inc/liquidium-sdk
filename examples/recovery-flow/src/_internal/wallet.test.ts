@@ -4,6 +4,7 @@ import type { Channel, Signer } from "@icp-sdk/signer";
 import type { IcpRecoveryAuthorization } from "@liquidium/client";
 import { expect, test, vi } from "vitest";
 import { mockDeep } from "vitest-mock-extended";
+
 import {
   type EthereumConnection,
   signEthereumMessage,

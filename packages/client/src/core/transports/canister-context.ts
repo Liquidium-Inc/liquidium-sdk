@@ -1,5 +1,6 @@
 import type { Agent, Identity } from "@icp-sdk/core/agent";
 import { HttpAgent } from "@icp-sdk/core/agent";
+
 import { resolveHost } from "../config";
 import type { CanisterIds } from "../types";
 

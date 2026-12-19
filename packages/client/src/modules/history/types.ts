@@ -45,8 +45,7 @@ export interface UserLiquidationHistoryStatus {
 
 /** Any consumer-facing profile history entry. */
 export type UserHistoryEntry =
-  | UserTransactionHistoryEntry
-  | UserLiquidationHistoryEntry;
+  UserTransactionHistoryEntry | UserLiquidationHistoryEntry;
 
 /** Filters for profile transaction history requests. */
 export interface UserTransactionHistoryFilters {

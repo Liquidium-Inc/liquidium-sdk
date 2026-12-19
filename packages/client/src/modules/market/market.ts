@@ -1,4 +1,5 @@
 import { Principal } from "@icp-sdk/core/principal";
+
 import {
   createLendingActor,
   type PoolRateTuple,
@@ -19,8 +20,8 @@ import {
   mapGetPricesResponseToAssetPrices,
 } from "./mappers";
 import type {
-  AssetPriceSnapshot,
   AssetPrices,
+  AssetPriceSnapshot,
   FindPoolQuery,
   Pool,
   PoolRate,

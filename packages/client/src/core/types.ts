@@ -124,9 +124,7 @@ export type Chain = (typeof Chain)[keyof typeof Chain];
 
 /** Chains whose wallets can authorize Liquidium protocol actions. */
 export type SigningChain =
-  | typeof Chain.BTC
-  | typeof Chain.ETH
-  | typeof Chain.SOL;
+  typeof Chain.BTC | typeof Chain.ETH | typeof Chain.SOL;
 
 /** Native SOL transferred on Solana. */
 export interface SolOnSolAssetIdentifier {

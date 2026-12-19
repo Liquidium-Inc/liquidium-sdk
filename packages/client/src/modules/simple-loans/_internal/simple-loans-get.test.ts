@@ -1,6 +1,7 @@
 import { Actor } from "@icp-sdk/core/agent";
 import { Principal } from "@icp-sdk/core/principal";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
 import { DEFAULT_API_BASE_URL } from "../../../core/config";
 import { LiquidiumClient, publicIdFromInt } from "../../../index";
 import {
@@ -11,8 +12,8 @@ import {
   createSimpleLoan,
   createSimpleLoanPosition,
   createUsdtPoolRecord,
-  ETH_POOL_ID,
   encodeIcrcAccount,
+  ETH_POOL_ID,
   ICRC_SUBACCOUNT,
   LOAN_ID,
   mockSimpleLoanCollateralHintFetch,

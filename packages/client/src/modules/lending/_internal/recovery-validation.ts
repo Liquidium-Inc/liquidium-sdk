@@ -1,5 +1,6 @@
 import type { IcrcLedgerCanister } from "@icp-sdk/canisters/ledger/icrc";
 import { Principal } from "@icp-sdk/core/principal";
+
 import { validateSolAmount } from "../../../core/address-validation";
 import { createCkBtcMinterActor } from "../../../core/canisters/ckbtc/minter";
 import { createCkEthMinterActor } from "../../../core/canisters/cketh/minter";
