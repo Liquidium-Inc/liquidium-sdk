@@ -35,6 +35,7 @@ git commit --amend -m "chore(client): prepare <version> release"
 
 ```sh
 pnpm lint
+pnpm format:check
 pnpm build
 pnpm typecheck
 pnpm test
