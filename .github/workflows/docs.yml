@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# Deploys queue one at a time. Each PR gets its own group, so its docs check can't be dropped
+# from that queue by another run.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('docs-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
